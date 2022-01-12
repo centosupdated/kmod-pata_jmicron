@@ -1,6 +1,8 @@
 %global pkg pata_jmicron
 
-%global kernel_version 4.18.0-358.el8
+%global driver_version 4.18.0-80.el8
+
+%global kernel_version 4.18.0-348.el8
 
 %global _use_internal_dependency_generator 0
 %global __find_requires /usr/lib/rpm/redhat/find-requires
@@ -18,14 +20,14 @@
 
 
 Name:             kmod-%{pkg}
-Version:          4.18
-Release:          6%{?dist}
+Version:          4.18.0.80
+Release:          1%{?dist}
 Summary:          JMicron PATA Controller (%{pkg}) driver
 
 License:          GPLv2
 URL:              https://www.kernel.org/
 
-Source0:          %{pkg}-%{version}.tar.xz
+Source0:          %{pkg}-%{driver_version}.tar.xz
 
 ExclusiveArch:    x86_64
 
@@ -61,7 +63,7 @@ This driver supports JMicron IDE controllers.
 
 
 %prep
-%autosetup -p1 -n %{pkg}-%{version}
+%autosetup -p1 -n %{pkg}-%{driver_version}
 
 
 %build
@@ -126,8 +128,6 @@ fi
 
 
 %changelog
-* Mon Jan 10 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18-6
-- Rebuild for 4.18.0-358.el8
-
-* Tue Sep 28 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18-5
-- Convert to kABI tracking kmod package (kernel >= 4.18.0-315.el8)
+* Wed Jan 12 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.80-1
+- Switch to EL kernel source and versioning
+- kABI tracking kmod package (kernel >= 4.18.0-348.el8)
